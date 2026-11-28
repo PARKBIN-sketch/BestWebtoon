@@ -803,11 +803,11 @@
   {
    "key": "viewsPerEp",
    "label": "화당 조회수",
-   "medianOfficial": 16088.62,
-   "medianNone": 9948.33,
+   "medianOfficial": 16093.38,
+   "medianNone": 9948.89,
    "ratio": 1.62,
    "rho": 0.16,
-   "p": 0.074,
+   "p": 0.075,
    "n": 119,
    "significant": false,
    "verdict": "확정 못 함 (우연일 수 있음)",
@@ -817,11 +817,11 @@
   {
    "key": "views",
    "label": "누적 조회수",
-   "medianOfficial": 72895.5,
-   "medianNone": 57235.0,
+   "medianOfficial": 72955.5,
+   "medianNone": 57240.5,
    "ratio": 1.27,
    "rho": 0.08,
-   "p": 0.368,
+   "p": 0.364,
    "n": 120,
    "significant": false,
    "verdict": "확정 못 함 (우연일 수 있음)",
@@ -846,8 +846,8 @@
    "key": "conversion",
    "label": "관심 전환율 (관심÷조회수 ×1000)",
    "medianOfficial": 12.17,
-   "medianNone": 12.43,
-   "ratio": 0.98,
+   "medianNone": 12.36,
+   "ratio": 0.99,
    "rho": -0.05,
    "p": 0.594,
    "n": 114,
@@ -895,7 +895,7 @@
   "rows": [
    {
     "label": "별점",
-    "or": 2.22,
+    "or": 2.21,
     "lo": 0.82,
     "hi": 5.96,
     "p": 0.116,
@@ -906,7 +906,7 @@
     "or": 0.91,
     "lo": 0.46,
     "hi": 1.81,
-    "p": 0.791,
+    "p": 0.792,
     "verdict": "구간이 1을 포함 → 방향 확정 불가"
    },
    {
@@ -914,7 +914,7 @@
     "or": 1.4,
     "lo": 0.78,
     "hi": 2.49,
-    "p": 0.256,
+    "p": 0.257,
     "verdict": "구간이 1을 포함 → 방향 확정 불가"
    }
   ]
