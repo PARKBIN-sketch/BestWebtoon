@@ -1503,7 +1503,7 @@ body.cv-open .ds-chart .ds-zoom{display:flex!important;right:8px;bottom:14px}
 #dist-body .dt-tbl{ width:100%; table-layout:fixed } #dist-body .dt-tbl th,#dist-body .dt-tbl td{ text-align:center !important; padding:8px 4px; white-space:normal !important; overflow-wrap:anywhere }
 #dist-body .dt-tbl th:first-child,#dist-body .dt-tbl td:first-child{ text-align:left !important; padding-left:10px; width:23% }
 #dist-body .dt-tbl .dt-x{ color:var(--muted); font-size:11px; margin-left:4px }
-#dist-body .dt-tbl td.verdict{ font-size:12px }
+#dist-body .dt-tbl td.verdict{ font-size:12px; word-break:keep-all } #dist-body .dt-tbl td.verdict .ins-tag{ word-break:keep-all }
 #dist-body .ps-agenote{ list-style:none; margin:10px 0 0; padding:12px 16px; border-radius:12px; background:rgba(255,255,255,.03); font-size:12.5px; line-height:1.6; color:var(--muted) }
 #dist-body .ps-agenote li{ position:relative; padding-left:14px; margin:4px 0 } #dist-body .ps-agenote li::before{ content:''; position:absolute; left:2px; top:.72em; width:4px; height:4px; border-radius:50%; background:var(--muted); opacity:.7 } #dist-body .ps-agenote b{ color:var(--text,#e8eaed) }
 #dist-body .ps-flat{ min-width:0 !important }
@@ -1512,6 +1512,8 @@ body.cv-open .ds-chart .ds-zoom{display:flex!important;right:8px;bottom:14px}
 @media (max-width:640px){ #dist-body .dt-row{ grid-template-columns:78px 1fr 64px; gap:8px } #dist-body .dt-tbl th,#dist-body .dt-tbl td{ padding:7px 2px; font-size:12px } #dist-body .dt-tbl td.verdict{ font-size:10.5px } #dist-body .dt-tbl th:first-child,#dist-body .dt-tbl td:first-child{ width:22%; padding-left:6px } }
 #dist-body .dt-tbl .ins-tag{ display:inline-block; border-radius:8px; padding:3px 7px; line-height:1.35 }
 #dist-body .dt-search{ position:relative; margin:6px 0 4px } #dist-body .dt-search input{ width:100%; box-sizing:border-box; padding:11px 38px 11px 14px; border-radius:12px; border:1px solid var(--hairline); background:var(--surface-2); color:var(--paper); font-family:inherit; font-size:14px }
+#dist-body .dt-ctl{ display:flex; align-items:center; gap:10px; margin:4px 0 8px; font-size:13px } #dist-body .dt-ctl select{ background:var(--surface-2); color:var(--paper); border:1px solid var(--hairline); border-radius:8px; padding:6px 8px; font-family:inherit; font-size:13px; margin-left:4px }
+#dist-body .dt-scroll{ max-height:560px; overflow-y:auto } #dist-body .dt-tbl thead th{ position:sticky; top:0; z-index:2; background:rgb(47,50,59) } #dist-body .dt-th{ cursor:pointer; user-select:none } #dist-body .dt-th.on{ color:#2FE07F } #dist-body .dt-tbl td.dt-tag{ cursor:pointer }
 #dist-body .dt-x-btn{ position:absolute; right:6px; top:50%; transform:translateY(-50%); width:30px; height:30px; border:0; border-radius:8px; background:transparent; color:var(--muted); font-size:14px; cursor:pointer }
 #dist-body .dt-chips{ display:flex; flex-wrap:wrap; gap:6px } #dist-body .dt-chip{ display:inline-flex; align-items:center; gap:6px; padding:6px 11px; border-radius:999px; border:1px solid var(--hairline); background:var(--surface-2); color:var(--paper); font-family:inherit; font-size:13px; cursor:pointer }
 #dist-body .dt-chip small{ color:var(--muted); font-size:11px } #dist-body .dt-chip.g{ border-color:rgba(3,199,90,.5) } #dist-body .dt-chip:hover{ background:var(--surface) }
@@ -3200,7 +3202,7 @@ body.cv-open .ds-chart .ds-zoom{display:flex!important;right:8px;bottom:14px}
   let dsShown = [];
   // ── 태그로 본 정식 연재작 (분포도 페이지): 네이버가 작품마다 붙인 태그와 관심 수 ──
   const DT_SKIP = /공모전|스튜디오|추천작|PICK|성인웹툰|오리지널|독점|웹툰$/;      // 운영·홍보성 태그와 성인 구분 표시는 뺌
-  let dtQuery = '', dtSel = null, dtCache = null;
+  let dtQuery = '', dtSel = null, dtCache = null, dtMin = 1, dtSort = { k: 'n', dir: -1 };
   function dtErfc(x){ const z = Math.abs(x), t = 1 / (1 + 0.5 * z), r = t * Math.exp(-z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277))))))))); return x >= 0 ? r : 2 - r; }
   function dtAnalyze(rows){
     const T = OFFICIAL_TAGS; if(!T || !T.works || !T.names) return null;
@@ -3261,6 +3263,23 @@ body.cv-open .ds-chart .ds-zoom{display:flex!important;right:8px;bottom:14px}
   function onDtPick(name){ dtSel = name; dtQuery = name; const i = document.getElementById('dt-q'); if(i) i.value = name; dtSearchRefresh(); }
   function onDtKey(ev){ if(ev.key === 'Enter' && dtCache){ const q = dtQuery.trim().toLowerCase(); const t = dtCache.arr.filter(x => x.name.toLowerCase().includes(q)).sort((a, b) => b.n - a.n)[0]; if(t) onDtPick(t.name); } }
   function onDtClear(){ dtQuery = ''; dtSel = null; const i = document.getElementById('dt-q'); if(i) i.value = ''; dtSearchRefresh(); }
+  function dtAllRender(){
+    const D = dtCache, el = document.getElementById('dt-all'); if(!el || !D) return;
+    const k = dtSort.k, dir = dtSort.dir, pct = v => (v * 100).toFixed(0) + '%';
+    const val = t => k === 'name' ? t.name : k === 'n' ? t.n : k === 'med' ? t.med : t.share;
+    const L = D.arr.filter(t => t.n >= dtMin).sort((a, b) => {
+      const x = val(a), y = val(b);
+      if(x == null && y == null) return b.n - a.n; if(x == null) return 1; if(y == null) return -1;   // 값이 없는 칸은 늘 아래로
+      return (k === 'name' ? x.localeCompare(y, 'ko') : x - y) * dir || b.n - a.n;
+    });
+    const th = (key, label) => `<th class="dt-th${k === key ? ' on' : ''}" onclick="onDtSort('${key}')">${label}${k === key ? (dir < 0 ? ' ▼' : ' ▲') : ''}</th>`;
+    const vt = t => ({ few: ['표본 적음', 'ref'], none: ['확정 못 함', 'none'], weak: ['보정 전만 차이', 'weak'], hi: ['높음 확정', 'sig'], lo: ['낮음 확정', 'sig'] })[t.verdict];
+    const rows = L.map(t => `<tr><td class="dt-tag" onclick="onDtPick(this.dataset.t);document.getElementById('dt-q').scrollIntoView({block:'center'})" data-t="${escapeHtml(t.name)}">${escapeHtml(t.name)}${t.isGenre ? '<span class="dt-g">장르</span>' : ''}</td><td>${t.n}</td><td>${dtFmt(t.med)}<span class="dt-x"> ×${(t.med / D.all).toFixed(1)}</span></td><td>${t.share != null ? pct(t.share) : '–'}</td><td class="verdict"><span class="ins-tag ${vt(t)[1]}">${vt(t)[0]}</span></td></tr>`).join('');
+    el.innerHTML = `<div class="an-tablewrap dt-scroll"><table class="an-table ds-table ps-flat dt-tbl"><thead><tr>${th('name', '태그')}${th('n', '작품 수')}${th('med', '관심 수 중앙값')}${th('share', '같은 조건 중 위쪽')}<th>판정</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    const c = document.getElementById('dt-cnt'); if(c) c.textContent = L.length + '종 표시';
+  }
+  function onDtSort(key){ if(dtSort.k === key) dtSort.dir = -dtSort.dir; else dtSort = { k: key, dir: key === 'name' ? 1 : -1 }; dtAllRender(); }
+  function onDtMin(v){ dtMin = +v; dtAllRender(); }
   function dtTagHtml(rows){
     const D = dtAnalyze(rows); dtCache = D;
     if(!D) return '';
@@ -3285,11 +3304,9 @@ body.cv-open .ds-chart .ds-zoom{display:flex!important;right:8px;bottom:14px}
       <div class="dt-search"><input id="dt-q" type="search" placeholder="태그 검색 (예: 먼치킨, 회귀, 학원물)" value="${escapeHtml(dtQuery)}" oninput="onDtSearch(this.value)" onkeydown="onDtKey(event)" autocomplete="off" enterkeyhint="search"><button type="button" class="dt-x-btn" onclick="onDtClear()" aria-label="지우기">✕</button></div>
       <div id="dt-out">${dtSearchOut()}</div>
       <div class="ds-note" style="margin:18px 0 8px"><b>많이 쓰인 태그</b> 장르 태그도 함께 센 것입니다(‘장르’ 표시). 괄호는 전체 작품 중 비율입니다.</div>${bars}
-      <div class="ds-note" style="margin:16px 0 6px"><b>태그별 관심 수</b> (작품 20개 이상 태그 ${D.tested.length}개). “같은 조건 중 위쪽”은 <b>같은 장르·비슷한 연재기간(1년 이하/3년 이하/그 이상)</b> 작품끼리 비교해서, 그 태그 작품 중 중앙값보다 위에 있는 비율입니다. 차이가 없으면 50%에 가깝습니다.</div>
-      <div class="ds-note" style="margin:6px 0 4px">관심 수 중앙값이 높은 태그 10개</div>${tbl(byMed.slice(0, 10))}
-      <div class="ds-note" style="margin:12px 0 4px">관심 수 중앙값이 낮은 태그 10개</div>${tbl(byMed.slice(-10).reverse())}
-      <details class="ds-fold" style="margin-top:10px"><summary>작품 수 20개 이상 태그 전체 (${D.tested.length}개)</summary>${tbl(byMed)}</details>
-      <details class="ds-fold" style="margin-top:8px"><summary>드물게 쓰인 태그 (작품 수가 적은 순 ${rare.length}개)</summary><div class="dt-chips" style="padding:6px 16px 14px">${rare.map(t => dtChip(t)).join('')}</div><div class="ds-note" style="padding:0 16px 14px">작품이 적어서 관심 수로는 판정하지 않습니다. 눌러서 어떤 작품에 붙었는지 볼 수 있습니다.</div></details>
+      <div class="ds-note" style="margin:16px 0 6px"><b>태그 전체 ${D.arr.length}종</b> 열 이름을 누르면 그 열 기준으로 정렬됩니다. 관심 수 중앙값 옆 ×숫자는 현재 필터 전체 작품 중앙값(${dtFmt(D.all)})의 몇 배인지입니다. “같은 조건 중 위쪽”은 같은 장르·비슷한 연재기간(1년 이하/3년 이하/그 이상) 작품끼리 비교해서, 그 태그 작품 중 중앙값보다 위에 있는 비율입니다. 차이가 없으면 50%에 가깝습니다. 판정은 이 차이가 우연이 아닌지 본 것으로, <b>확정 못 함</b>은 우연일 수 있다는 뜻, <b>보정 전만 차이</b>는 태그 수십 개를 한꺼번에 비교하는 보정 전에는 차이가 있어 보였다는 뜻, <b>높음/낮음 확정</b>은 보정 후에도 남은 차이, <b>표본 적음</b>은 작품 20개 미만이라 판정하지 않았다는 뜻입니다.</div>
+      <div class="dt-ctl"><label>작품 수 <select onchange="onDtMin(this.value)">${[[1,'전체'],[3,'3개 이상'],[10,'10개 이상'],[20,'20개 이상']].map(([v, l]) => `<option value="${v}"${dtMin === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label><span id="dt-cnt" class="ds-note"></span></div>
+      <div id="dt-all"></div>
       <ul class="ps-agenote" style="margin-top:12px">${lines}</ul></div>`;
   }
   function renderDistPage(){
@@ -3395,7 +3412,7 @@ body.cv-open .ds-chart .ds-zoom{display:flex!important;right:8px;bottom:14px}
         · 같은 작품이 여러 요일에 나와도 한 점으로 셉니다(작품 번호 기준). 요일별 표에서는 연재하는 요일마다 들어갑니다.<br>
         · 점 모양은 정식 연재 추적 링크를 넣어 둔 작품만 분류별로 다릅니다. 나머지는 회색 점입니다.${manualN ? `<br>· 직접 입력한 연재 시작일이 ${manualN}개 포함돼 있습니다.` : ''}</div></details>
     </div>`;
-    dsBindChart(); dsBindMini(); dsFillMini();
+    dsBindChart(); dsBindMini(); dsFillMini(); dtAllRender();
   }
   // 확대 상태: 전체 범위를 0~1로 봤을 때 지금 보이는 구간 (x0~x1: 가로, y0~y1: 세로 / 0이 아래·왼쪽)
   let dsView = { x0: 0, x1: 1, y0: 0, y1: 1 }, dsBox = false, dsGeom = null;
