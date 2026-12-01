@@ -494,10 +494,10 @@
       "updatedAt": "2026-11-17T07:37:11.567Z"
     }
   },
-  "exportedAt": "2026-11-26T04:27:59.440Z",
-  "count": 496,
+  "exportedAt": "2026-12-01T06:23:10.365Z",
+  "count": 503,
   "reviewCount": 0,
-  "personalCount": 12,
+  "personalCount": 13,
   "labels": {
     "15067": {
       "status": "moved",
@@ -2243,6 +2243,23 @@
         "trackedDays": 36
       }
     },
+    "730626": {
+      "status": "remake",
+      "note": "스토리 잼 서비스 종료 후 네이버 베스트 도전에 이어서 연재 중",
+      "titleName": "로그 아일",
+      "subtitle": "연재 일정 공지",
+      "noticeDate": "20.03.17",
+      "checkedAt": "2026-12-01",
+      "updatedAt": "2026-12-01T06:10:08.550Z",
+      "snapshot": {
+        "viewCount": 801437,
+        "starScore": 9.74708,
+        "episodeCount": 104,
+        "cadenceDays": 14,
+        "growthPct": 0,
+        "trackedDays": 80
+      }
+    },
     "732446": {
       "status": "moved",
       "note": "카카오 연재",
@@ -2671,12 +2688,33 @@
       }
     },
     "752287": {
-      "status": "",
-      "updatedAt": "2026-11-16T05:49:00.000Z",
+      "status": "confirmed",
+      "note": "챌린저스 선정",
+      "titleName": "레지던트 하루",
+      "subtitle": "사전면접",
+      "noticeDate": "26.11.20",
+      "checkedAt": "2026-12-01",
+      "updatedAt": "2026-12-01T06:19:12.540Z",
+      "snapshot": {
+        "viewCount": 6751342,
+        "starScore": 8.88487,
+        "episodeCount": 69,
+        "cadenceDays": 28,
+        "growthPct": 0.8,
+        "trackedDays": 39
+      },
       "hideTags": [
         {
           "path": "독자PICK(달달 승격)",
           "when": "2026-01",
+          "sub": ""
+        }
+      ],
+      "path": "challengers",
+      "badges": [
+        {
+          "path": "챌린저스",
+          "when": "2026-11",
           "sub": ""
         }
       ]
@@ -4327,6 +4365,31 @@
         "trackedDays": 36
       }
     },
+    "810041": {
+      "status": "confirmed",
+      "note": "챌린저스 선정",
+      "titleName": "꽃도둑",
+      "subtitle": "꽃도둑 - 50화",
+      "noticeDate": "26.10.31",
+      "checkedAt": "2026-12-01",
+      "updatedAt": "2026-12-01T06:16:58.565Z",
+      "snapshot": {
+        "viewCount": 138206,
+        "starScore": 9.81283,
+        "episodeCount": 50,
+        "cadenceDays": 31,
+        "growthPct": 2.3,
+        "trackedDays": 80
+      },
+      "path": "challengers",
+      "badges": [
+        {
+          "path": "챌린저스",
+          "when": "2026-11",
+          "sub": ""
+        }
+      ]
+    },
     "810048": {
       "status": "remake",
       "note": "",
@@ -5175,6 +5238,23 @@
         "cadenceDays": null,
         "growthPct": 0.3,
         "trackedDays": 47
+      }
+    },
+    "811632": {
+      "status": "none",
+      "note": "대학 졸업 후 취업 활동을 위해서 비정기 연재  예정",
+      "titleName": "극야를 비추는 별",
+      "subtitle": "[공지] 앞으로의 연재에 관하여",
+      "noticeDate": "26.11.30",
+      "checkedAt": "2026-12-01",
+      "updatedAt": "2026-12-01T06:13:57.949Z",
+      "snapshot": {
+        "viewCount": 359981,
+        "starScore": 9.63988,
+        "episodeCount": 79,
+        "cadenceDays": 6,
+        "growthPct": 16.3,
+        "trackedDays": 80
       }
     },
     "813112": {
@@ -8848,21 +8928,36 @@
       }
     },
     "851292": {
-      "status": "none",
-      "note": "휴재 복귀 공지",
+      "status": "confirmed",
+      "note": "챌린저스 선정",
       "titleName": "확신의 용사",
-      "subtitle": "공지",
-      "noticeDate": "26.11.21",
-      "checkedAt": "2026-11-23",
-      "updatedAt": "2026-11-23T06:04:50.243Z",
+      "subtitle": "공지 그 후",
+      "noticeDate": "26.11.27",
+      "checkedAt": "2026-12-01",
+      "updatedAt": "2026-12-01T06:21:30.132Z",
       "snapshot": {
-        "viewCount": 15556,
-        "starScore": 8.47689,
-        "episodeCount": 14,
-        "cadenceDays": 10,
-        "growthPct": 141.3,
-        "trackedDays": 69
-      }
+        "viewCount": 727,
+        "starScore": 8.45,
+        "episodeCount": 1,
+        "cadenceDays": null,
+        "growthPct": -88.7,
+        "trackedDays": 80
+      },
+      "path": "challengers",
+      "badges": [
+        {
+          "path": "챌린저스",
+          "when": "2026-11",
+          "sub": ""
+        }
+      ],
+      "hideTags": [
+        {
+          "path": "독자PICK(달달 승격)",
+          "when": "2025-12",
+          "sub": ""
+        }
+      ]
     },
     "851297": {
       "status": "",
@@ -9014,6 +9109,48 @@
         "trackedDays": 36
       }
     },
+    "852762": {
+      "status": "confirmed",
+      "note": "챌린저스 선정",
+      "titleName": "전남친 고양이",
+      "subtitle": "5-2화 존잘남",
+      "noticeDate": "26.11.25",
+      "checkedAt": "2026-12-01",
+      "updatedAt": "2026-12-01T06:21:17.548Z",
+      "snapshot": {
+        "viewCount": 12050,
+        "starScore": 9.30114,
+        "episodeCount": 6,
+        "cadenceDays": 31,
+        "growthPct": 259.9,
+        "trackedDays": 80
+      },
+      "path": "challengers",
+      "badges": [
+        {
+          "path": "챌린저스",
+          "when": "2026-11",
+          "sub": ""
+        }
+      ]
+    },
+    "853075": {
+      "status": "none",
+      "note": "고등학교 입학 3년간 휴재",
+      "titleName": "하이라이트",
+      "subtitle": "공지",
+      "noticeDate": "26.11.29",
+      "checkedAt": "2026-12-01",
+      "updatedAt": "2026-12-01T06:10:54.790Z",
+      "snapshot": {
+        "viewCount": 39010,
+        "starScore": 8.93702,
+        "episodeCount": 12,
+        "cadenceDays": 8,
+        "growthPct": 69.7,
+        "trackedDays": 38
+      }
+    },
     "853478": {
       "status": "confirmed",
       "note": "챌린저스 선정",
@@ -9115,21 +9252,72 @@
       }
     },
     "855689": {
-      "status": "none",
-      "note": "1화 리뉴얼",
+      "status": "confirmed",
+      "note": "챌린저스 선정",
       "titleName": "관종에게 죽음을",
       "subtitle": "[공지]",
       "noticeDate": "26.11.16",
-      "checkedAt": "2026-11-17",
-      "updatedAt": "2026-11-17T07:38:22.910Z",
+      "checkedAt": "2026-12-01",
+      "updatedAt": "2026-12-01T06:16:20.693Z",
       "snapshot": {
-        "viewCount": 17465,
-        "starScore": 8.37113,
+        "viewCount": 23302,
+        "starScore": 8.51515,
         "episodeCount": 4,
         "cadenceDays": 17,
-        "growthPct": 1744.2,
-        "trackedDays": 27
-      }
+        "growthPct": 2360.6,
+        "trackedDays": 38
+      },
+      "path": "challengers",
+      "badges": [
+        {
+          "path": "챌린저스",
+          "when": "2026-11",
+          "sub": ""
+        }
+      ]
+    },
+    "855841": {
+      "status": "confirmed",
+      "note": "챌린저스 선정",
+      "titleName": "열등의 법칙",
+      "subtitle": "3화",
+      "noticeDate": "26.11.21",
+      "checkedAt": "2026-12-01",
+      "updatedAt": "2026-12-01T06:20:37.660Z",
+      "snapshot": {
+        "viewCount": 69745,
+        "starScore": 9.4902,
+        "episodeCount": 4,
+        "cadenceDays": 17,
+        "growthPct": 2774.9,
+        "trackedDays": 51
+      },
+      "path": "challengers",
+      "badges": [
+        {
+          "path": "챌린저스",
+          "when": "2026-11",
+          "sub": ""
+        }
+      ]
+    },
+    "855852": {
+      "status": "confirmed",
+      "note": "챌린저스 선정",
+      "titleName": "방랑인류",
+      "subtitle": "9화 메세지",
+      "noticeDate": "26.11.18",
+      "checkedAt": "2026-12-01",
+      "updatedAt": "2026-12-01T06:19:35.596Z",
+      "snapshot": {
+        "viewCount": 14521,
+        "starScore": 9.14209,
+        "episodeCount": 9,
+        "cadenceDays": 5,
+        "growthPct": 680.3,
+        "trackedDays": 51
+      },
+      "path": "challengers"
     }
   },
   "reviews": {},
@@ -9157,6 +9345,14 @@
       "note": "",
       "addedAt": "2026-11-17T05:40:05.851Z",
       "updatedAt": "2026-11-17T07:05:30.119Z"
+    },
+    "730626": {
+      "watch": true,
+      "dismissed": false,
+      "status": null,
+      "note": "",
+      "addedAt": "2026-12-01T06:08:19.519Z",
+      "updatedAt": "2026-12-01T06:08:19.519Z"
     },
     "751850": {
       "watch": false,
