@@ -5,9 +5,11 @@ name: Daily Webtoon Scraping
 
 on:
   schedule:
-    # UTC 기준 17:00 = 한국시간(KST) 새벽 2:00
-    # 원하는 시간으로 바꾸려면: 한국시간 - 9시간 = UTC 시간
-    - cron: "0 17 * * *"
+    # GitHub는 서버가 바쁠 때 예약 실행을 늦추거나 아예 건너뜀(정각 근처가 특히 붐빔). 그래서 정각을 피한 분으로, 하루 두 번 예약해 둠.
+    # 아래 첫 단계가 "오늘(한국 날짜) 파일이 이미 있으면" 두 번째 예약은 건너뛰므로 데이터가 겹치지 않음.
+    # UTC 17:17 = 한국 새벽 2:17 / UTC 05:43 = 한국 오후 2:43   (한국시간 - 9시간 = UTC)
+    - cron: "17 17 * * *"
+    - cron: "43 5 * * *"
   workflow_dispatch:  # "Run workflow" 버튼으로 수동 실행도 가능하게 함
 
 permissions:
@@ -32,18 +34,37 @@ jobs:
       - name: 저장소 체크아웃
         uses: actions/checkout@v6   # v4는 Node 20 기반이라 경고가 뜸 (v5부터 Node 24)
 
+      - name: 오늘 수집 여부 확인
+        # 예약 실행인데 오늘(한국 날짜) 파일이 이미 저장소에 있으면 이후 단계를 모두 건너뜀.
+        # 사람이 "Run workflow"로 직접 돌린 경우(workflow_dispatch)에는 항상 수집함.
+        id: guard
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          today="$(date +'%Y-%m-%d')"
+          if [ "$EVENT_NAME" = "schedule" ] && [ -f "data/${today}.json" ]; then
+            echo "오늘(${today}) 수집 파일이 이미 있어서 건너뜁니다."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Python 설치
+        if: steps.guard.outputs.skip != 'true'
         uses: actions/setup-python@v6   # v5는 Node 20 기반이라 경고가 뜸
         with:
           python-version: "3.13"
 
       - name: 의존성 설치
+        if: steps.guard.outputs.skip != 'true'
         run: pip install requests numpy scipy   # numpy·scipy는 정식연재 분석(build_analysis.py)용
 
       - name: 크롤러 실행
+        if: steps.guard.outputs.skip != 'true'
         run: python scouting_desk_crawler.py
 
       - name: 수집 결과 커밋 및 푸시
+        if: steps.guard.outputs.skip != 'true'
         # 수집에 30분쯤 걸리는 동안 사람이 먼저 푸시하면 "rejected (fetch first)"로 푸시가 거절돼, 수집한 하루치가 통째로 사라졌음(2026-12-01).
         # 그래서 푸시 전에 최신 상태를 받아 오고(pull --rebase), 사이트(scouting_desk_mockup.html)는 그 최신 파일 위에서 다시 빌드해 올림.
         # 수집 데이터(data/)는 날짜별 새 파일이라 사람이 올린 변경과 충돌하지 않음. 푸시가 또 거절되면 최대 5번까지 다시 시도.
