@@ -24,6 +24,10 @@ jobs:
     # 새벽에 사람 없이 도는 작업이라, 도구 버전이 바뀌어 깨지는 일이 없도록 24.04로 고정해 둠.
     # 나중에 runs-on을 ubuntu-26.04로 바꿔 Run workflow로 한 번 시험해 보고 옮기면 됨.
     runs-on: ubuntu-24.04
+    env:
+      # 실행 서버는 기본이 UTC라서 date.today()가 한국보다 9시간 느린 날짜를 줬음(한국 오전 7시 실행이 '전날' 파일로 저장되고, 같은 UTC 날짜에 두 번 돌면 덮어씀).
+      # 한국 시간으로 맞춰 두면 파일 이름이 '실행한 한국 날짜'가 됨. (한국 새벽 2시 예약 + 지연이 22시간 안이면 날짜가 밀리지 않음)
+      TZ: Asia/Seoul
     steps:
       - name: 저장소 체크아웃
         uses: actions/checkout@v6   # v4는 Node 20 기반이라 경고가 뜸 (v5부터 Node 24)
@@ -39,19 +43,37 @@ jobs:
       - name: 크롤러 실행
         run: python scouting_desk_crawler.py
 
-      - name: 사이트 자동 빌드 (history.json → scouting_desk_mockup.html)
-        # 예전엔 이 병합을 사람이 대화창에서 매번 손으로 했음.
-        # build_site.py가 REAL_DATA 부분만 갈아끼우고 나머지(디자인/로직)는
-        # 그대로 두므로, UI를 바꾼 뒤엔 새 scouting_desk_mockup.html을
-        # 저장소에 한 번 다시 올려두면 그다음부턴 계속 이 위에 자동 반영됨.
-        run: python build_site.py
-
       - name: 수집 결과 커밋 및 푸시
+        # 수집에 30분쯤 걸리는 동안 사람이 먼저 푸시하면 "rejected (fetch first)"로 푸시가 거절돼, 수집한 하루치가 통째로 사라졌음(2026-12-01).
+        # 그래서 푸시 전에 최신 상태를 받아 오고(pull --rebase), 사이트(scouting_desk_mockup.html)는 그 최신 파일 위에서 다시 빌드해 올림.
+        # 수집 데이터(data/)는 날짜별 새 파일이라 사람이 올린 변경과 충돌하지 않음. 푸시가 또 거절되면 최대 5번까지 다시 시도.
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/ scouting_desk_mockup.html
-          git diff --quiet --cached || git commit -m "chore: 자동 수집 및 사이트 반영 $(date +'%Y-%m-%d')"
-          git push
+          git add data/
+          git diff --quiet --cached || git commit -m "chore: 자동 수집 $(date +'%Y-%m-%d')"
+          for i in 1 2 3 4 5; do
+            if ! git pull --rebase --autostash; then
+              echo "받아오기 실패, 다시 시도 ($i/5)"
+              git rebase --abort 2>/dev/null || true
+              sleep 10
+              continue
+            fi
+            python build_site.py
+            made=0
+            git add scouting_desk_mockup.html
+            if ! git diff --quiet --cached; then
+              git commit -m "chore: 사이트 반영 $(date +'%Y-%m-%d')"
+              made=1
+            fi
+            if git push; then
+              exit 0
+            fi
+            echo "푸시 거절됨, 다시 시도 ($i/5)"
+            if [ "$made" = "1" ]; then git reset --hard HEAD~1; fi
+            sleep 10
+          done
+          echo "5번 시도했지만 푸시하지 못했습니다."
+          exit 1
 
 # 저장소 이전 (2026-10-21)
